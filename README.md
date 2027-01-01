@@ -13,8 +13,7 @@ Unofficial patch for the 32-bit Windows version of *Madagascar* (2005).
 
 ## Use
 
-1. Close the game. Remove `GassyBallFix.asi` and `WaterSlideFix.asi` and disable practice and diagnostic plugins.
-2. Place `MadFixes.asi` next to `Game.exe`. You need a separate 32-bit ASI loader that calls `InitializeASI` at startup.
+1. Place `MadFixes.asi` next to `Game.exe`. You need a separate 32-bit ASI loader that calls `InitializeASI` at startup.
 
 Remove `MadFixes.asi` to uninstall. Check leaderboard rules before submitting runs.
 
