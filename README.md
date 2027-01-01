@@ -4,7 +4,7 @@ Unofficial community patch for the 32-bit Windows game. This repository contains
 
 * Penguin Mutiny — balls.c includes fix.c. The x86 hooks in stubs.asm temporarily swap the processing order for verified player and basketball contacts, then restore it. GassyBallFix.log reports startup and the first applied swap.
 * Marty to the Rescue — slides.c includes WaterSlideFix.c. The first recovery handles stalled camera progress after skipping. The second handles a stalled distance check after a near miss. Neither sets the player position.
-* entry.c initializes both fixes independently. There are no practice or save state features.
+* entry.c initializes both fixes independently.
 
 [Download MadFixes 1.0](https://github.com/Wohingenaau/MadFixes/releases/download/v1.0/MadFixes-1.0.zip) · [Installation](#use) · [Report a problem](https://github.com/Wohingenaau/MadFixes/issues)
 
