@@ -1,22 +1,23 @@
 # MadFixes 1.0 for Madagascar PC
 
-Unofficial community patch for the 32-bit Windows game. This repository contains only the patch source, build script and tests. No game files or ASI loader are included.
+Unofficial patch for the 32-bit Windows version of *Madagascar* (2005).
 
-* Penguin Mutiny — balls.c includes fix.c. The x86 hooks in stubs.asm temporarily swap the processing order for verified player and basketball contacts, then restore it. GassyBallFix.log reports startup and the first applied swap.
-* Marty to the Rescue — slides.c includes WaterSlideFix.c. The first recovery handles stalled camera progress after skipping. The second handles a stalled distance check after a near miss. Neither sets the player position.
-* entry.c initializes both fixes independently.
+- **Penguin Mutiny** — corrects how the game processes collisions between the player and five basketballs (Gassy Ball Fix).
+- **Marty to the Rescue** — addresses freezes after skipping either water slide cutscene.
+
+**AI assistance** — I tested the fixes in-game and shared gameplay logs with OpenAI Codex. This AI coding assistant helped me analyze the logs and game code, implement both fixes, and write automated tests.
 
 [Download MadFixes 1.0](https://github.com/Wohingenaau/MadFixes/releases/download/v1.0/MadFixes-1.0.zip) · [Installation](#use) · [Report a problem](https://github.com/Wohingenaau/MadFixes/issues)
 
-## Build and test
-
-Use the x86 Native Tools Command Prompt for Visual Studio 2022 with Desktop development with C++, MASM and a Windows SDK. Run `build.cmd` to build MadFixes.asi and check its exported entry point. The script also looks for VS 2022 Professional at its default location if cl.exe is unavailable.
-
-To build and run the local checks, supply the absolute path to your supported game executable, for example `build.cmd "C:\Games\Madagascar\Game\Game.exe"`. Keep Levels\rescue.stream in its original location. Tests use simulated contacts and scene states. They do not verify a full playthrough.
-
-Supported Game.exe SHA-256 is `a8dcfe45da2a9145528845a863101611074896f2453a4cc16a360397f7ecda28`. The slide fix additionally checks Levels\rescue.stream.
-
 ## Use
 
-With the game closed, remove the standalone GassyBallFix.asi and WaterSlideFix.asi and disable practice and diagnostic plugins. Place MadFixes.asi next to Game.exe. A 32-bit ASI loader that calls InitializeASI at startup is required. Remove MadFixes.asi to uninstall. Check with leaderboard moderators before submitting runs.
+1. Close the game. Remove `GassyBallFix.asi` and `WaterSlideFix.asi` and disable practice and diagnostic plugins.
+2. Place `MadFixes.asi` next to `Game.exe`. You need a separate 32-bit ASI loader that calls `InitializeASI` at startup.
 
+Remove `MadFixes.asi` to uninstall. Check leaderboard rules before submitting runs.
+
+## Build and test
+
+Run `build.cmd` from the Visual Studio 2022 x86 Native Tools Command Prompt with C++, MASM and the Windows SDK installed. To run simulated tests too, use `build.cmd "C:\Games\Madagascar\Game\Game.exe"` with your own path. Full playthrough testing is still pending.
+
+Supported `Game.exe` SHA-256 is `a8dcfe45da2a9145528845a863101611074896f2453a4cc16a360397f7ecda28`. The slide fix also checks `Levels\rescue.stream`.
