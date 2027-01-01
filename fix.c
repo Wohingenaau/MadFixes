@@ -111,7 +111,7 @@ end:
  return ok;
 }
 /* Read only validated base-Actor and prototype structures. 1 = player,
-   2 = known basketball. No raw runtime address is used as an actor ID. */
+   2 = known bowling ball. No raw runtime address is used as an actor ID. */
 static i32 identity(u32 c,i32 player) {
  u32 a,p,b,v;u8 actor[0x2cc],proto[0x190];
  if(!ptr_ok(c)||!read32(c,&a)||!ptr_ok(a)||a+0x98!=c||
