@@ -2,7 +2,7 @@
 
 Unofficial patch for the 32-bit Windows version of *Madagascar* (2005).
 
-- **Penguin Mutiny** — corrects how the game processes collisions between the player and five bowling balls (Gassy Ball Fix).
+- **Penguin Mutiny** — corrects how the game processes collisions between the player and the five bowling balls.
 - **Marty to the Rescue** — addresses freezes after skipping either water slide cutscene.
 
 **Testing** — I completed one full playthrough with MadFixes enabled and noticed no issues. More full runs and feedback are welcome, especially if you spot anything unexpected.
