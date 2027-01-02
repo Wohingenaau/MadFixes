@@ -31,3 +31,9 @@ Supported `Game.exe` SHA-256 is `a8dcfe45da2a9145528845a863101611074896f2453a4cc
 The game executable and relevant original level file are checked before the fixes install. Other versions or conflicting patches are not supported unless independently verified. The v1.0 download checksum and release notes are on the [release page](https://github.com/Wohingenaau/MadFixes/releases/tag/v1.0).
 
 This patch is unofficial and requires your own copy of the game; it does not distribute game files. Please use [issues](https://github.com/Wohingenaau/MadFixes/issues) for reproducible reports and [CONTRIBUTING.md](CONTRIBUTING.md) for the developer/test workflow. For bowling-ball problems, a sanitized `GassyBallFix.log` can help. Do not upload proprietary game files or personal paths.
+
+## License and roadmap
+
+Original MadFixes project code and documentation are available under the [MIT License](LICENSE), to the extent the contributors have rights to license them. No license to Madagascar itself, third-party game code, assets, trademarks, or an external ASI loader is granted. The short build-identification signatures are compatibility checks, not a distribution of the game.
+
+The next priorities are repeatable Windows builds, regression tests that anyone can run without game files, gathering genuine compatibility reports, and narrowly scoped additional fixes supported by reproducible evidence. Wider modding tools and engine research remain under development separately; they are not part of this release.
