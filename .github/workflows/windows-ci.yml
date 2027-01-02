@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: windows-x86-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   selftest:
     runs-on: windows-2022
@@ -25,3 +28,8 @@ jobs:
           $line = 'call "' + $vcvars + '" && call build.cmd --selftest'
           & cmd.exe /d /c $line
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Re-launch the relocated fixture in independent ASLR process layouts.
+          for ($i = 0; $i -lt 9; $i++) {
+            & .\ball-test.exe
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
