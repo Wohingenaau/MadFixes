@@ -28,6 +28,14 @@ Supported `Game.exe` SHA-256 is `a8dcfe45da2a9145528845a863101611074896f2453a4cc
 
 ## Compatibility and support
 
+Optional read-only installation check (Python 3, from the repository):
+
+```bat
+py -3 tools\check_install.py "C:\Games\Madagascar\Game"
+```
+
+This reports whether the original executable and slide level match the supported hashes and flags old standalone plugins. No files are modified or uploaded. It does not verify the ASI loader or prove in-game patch behavior.
+
 The game executable and relevant original level file are checked before the fixes install. Other versions or conflicting patches are not supported unless independently verified. The v1.0 download checksum and release notes are on the [release page](https://github.com/Wohingenaau/MadFixes/releases/tag/v1.0).
 
 This patch is unofficial and requires your own copy of the game; it does not distribute game files. Please use [issues](https://github.com/Wohingenaau/MadFixes/issues) for reproducible reports and [CONTRIBUTING.md](CONTRIBUTING.md) for the developer/test workflow. For bowling-ball problems, a sanitized `GassyBallFix.log` can help. Do not upload proprietary game files or personal paths.
