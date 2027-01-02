@@ -21,4 +21,4 @@ Remove `MadFixes.asi` to uninstall. Check leaderboard rules before submitting ru
 
 Run `build.cmd` from the Visual Studio 2022 x86 Native Tools Command Prompt with C++, MASM and the Windows SDK installed. To run simulated tests too, use `build.cmd "C:\Games\Madagascar\Game\Game.exe"` with your own path.
 
-Supported `Game.exe` SHA-256 is `a8dcfe45da2a9145528845a863101611074896f2453a4cc16a360397f7ecda28`. The slide fix also checks `Levels\rescue.stream`.
+Supported `Game.exe` SHA-256 is `a8dcfe45da2a9145528845a863101611074896f2453a4cc16a360397f7ecda28`. The slide fix also checks `Levels\rescue.stream` to be the original.
