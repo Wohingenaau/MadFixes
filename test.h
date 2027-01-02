@@ -29,6 +29,8 @@ __declspec(naked) static DWORD tryCamera(void){
 }
 int wmain(int argc,wchar_t **argv){
  assert(argc==2);
+ int synthetic=wcscmp(argv[1],L"--selftest")==0;
+ if(!synthetic){
  assert(!wcscpy_s(path,MAX_PATH,argv[1]));
  assert(supported());
  FILE *fp=NULL;BYTE bytes[32];
@@ -39,6 +41,7 @@ int wmain(int argc,wchar_t **argv){
   assert(fread(bytes,1,s->len,fp)==s->len&&!memcmp(bytes,s->sig,s->len));
  }
  fclose(fp);
+ }
 
  DWORD first[10]={0x5cecd4,0,1},second[10]={0x5cecd4,0,1,0x5ce450,0,0,0x5d0a40};
  DWORD owner[5]={0},table[16]={0},cam=0x5d0a40,beh=0x5ce370;
@@ -103,6 +106,8 @@ int wmain(int argc,wchar_t **argv){
    assert(!cameraScript&&!activeScript);
   }
  }
- puts("PASS original files, three hook signatures, both skip fixes, normal playback, 256 non-target IDs including level transitions");
+ if(!synthetic)puts("PASS original files and three hook signatures");
+ else puts("SKIP original files and three hook signatures (synthetic mode)");
+ puts("PASS both skip fixes, normal playback, 256 non-target IDs including level transitions (simulated)");
  return 0;
 }
