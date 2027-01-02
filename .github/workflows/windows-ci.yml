@@ -33,3 +33,6 @@ jobs:
             & .\ball-test.exe
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+      - name: Test installation checker with synthetic fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tools -v
