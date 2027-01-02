@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible MadFixes or compatibility problem
+title: "[Bug]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: MadFixes version
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Level and reproduction steps
+      description: Include cutscene skip, ball contact, or other relevant actions.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: original
+    attributes:
+      label: Are the game executable and relevant level files original?
+      options:
+        - Yes
+        - No
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: stock
+    attributes:
+      label: Does this also happen without MadFixes?
+      options:
+        - Yes
+        - No
+        - Not tested
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details or sanitized logs
+      description: Do not upload game files, saves, copyrighted assets, credentials, or personal paths.

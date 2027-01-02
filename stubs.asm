@@ -3,6 +3,9 @@
 .model flat
 option casemap:none
 .code
+IFDEF MOCK_LEVEL
+ extern _mock_level_address:dword
+ENDIF
 hook macro stub,callback,tramp
  local original
  extern callback:proc
@@ -10,7 +13,14 @@ hook macro stub,callback,tramp
  public stub
  stub proc
  pushfd
- cmp dword ptr ds:[00606a38h],3
+ IFDEF MOCK_LEVEL
+  push eax
+  mov eax,dword ptr [_mock_level_address]
+  cmp dword ptr [eax],3
+  pop eax
+ ELSE
+  cmp dword ptr ds:[00606a38h],3
+ ENDIF
  jne original
  pushad
  mov ebx,esp

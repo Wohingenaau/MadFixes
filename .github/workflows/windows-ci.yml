@@ -1,0 +1,35 @@
+name: Windows x86 checks
+on:
+  push:
+    branches: [main, maintenance/oss-readiness]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-x86-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  selftest:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and simulate without original game files
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC not found' }
+          $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars32.bat'
+          if (-not (Test-Path $vcvars)) { throw 'x86 compiler environment missing' }
+          $line = 'call "' + $vcvars + '" && call build.cmd --selftest'
+          & cmd.exe /d /c $line
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Re-launch the relocated fixture in independent ASLR process layouts.
+          for ($i = 0; $i -lt 9; $i++) {
+            & .\ball-test.exe
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

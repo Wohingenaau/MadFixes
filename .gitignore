@@ -1,0 +1,9 @@
+*.obj
+*.lib
+*.exp
+*.exe
+*.asi
+*.pdb
+*.ilk
+*.log
+.vs/
